@@ -15,7 +15,7 @@
     <!-- Header & Create Button -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="m-0">Users List</h3>
-        <a href="{{route('createUser')}}" class="btn btn-primary">
+   <a href="{{ route('createUser') }}" class="btn btn-primary">
     <i class="bi bi-person-plus-fill me-1"></i> Create New User
 </a>
     </div>
@@ -25,39 +25,43 @@
         <table class="table table-hover table-striped align-middle border">
             <thead class="table-dark">
                 <tr>
-                   
                     <th scope="col">Name</th>
                     <th scope="col">Email</th>
                     <th scope="col" class="text-center">Actions</th>
                 </tr>
             </thead>
-        
             <tbody>
-                @foreach($users as $user)
+                @foreach ($users as $user )
                 <tr>
-                   <td>{{$user->name}}</td>
-                   <td>{{$user->email}}</td>
-                     <td class="text-center">
+                    <td>{{ $user->name }}</td>
+                   <td>{{ $user->email }}</td>
+
+                
+                
+                
+               
+                        <td class="text-center">
                             <div class="d-flex justify-content-center gap-2">
                                 <!-- Update / Edit Button -->
-                                <a href="" class="btn btn-sm btn-outline-warning" title="Edit">
+                                <a href="{{ route('editUser',$user->id) }}" class="btn btn-sm btn-outline-warning" title="Edit">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
 
                                 <!-- Delete Button (Form for DELETE method) -->
-                                <form action="" method="POST" onsubmit="return confirm('Are you sure you want to delete this user?');">
-                                    
+                                <form action="{{ route('deleteUser',$user->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                     @csrf
+    @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
                                         <i class="bi bi-trash3-fill"></i>
                                     </button>
                                 </form>
                             </div>
                         </td>
-                </tr>
-                @endforeach
-               
-                      
+
                     </tr>
+@endforeach
+
+
                     
             </tbody>
         </table>
@@ -66,3 +70,4 @@
 
 </body>
 </html>
+
